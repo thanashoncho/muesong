@@ -8,8 +8,9 @@ import { preview } from 'vite'
 const OUT = 'e2e/output'
 mkdirSync(OUT, { recursive: true })
 
-const server = await preview({ preview: { port: 4199, strictPort: true } })
-const url = 'http://localhost:4199/muesong/'
+// ตั้ง E2E_URL เพื่อทดสอบกับเว็บที่ deploy แล้ว ไม่อย่างนั้นใช้ไฟล์ใน dist
+const server = process.env.E2E_URL ? null : await preview({ preview: { port: 4199, strictPort: true } })
+const url = process.env.E2E_URL ?? 'http://localhost:4199/muesong/'
 const browser = await chromium.launch({ channel: 'chrome' })
 
 const { defaultBrowserType: _, ...iphone } = devices['iPhone 13']
@@ -392,5 +393,5 @@ try {
   else console.log('\nผ่านทั้งหมด')
 } finally {
   await browser.close()
-  await server.close()
+  await server?.close()
 }
