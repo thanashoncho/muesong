@@ -1,0 +1,9 @@
+node_modules/
+dist/
+e2e/output/
+*.log
+.env*
+
+# กันไฟล์ข้อมูลจริงหลุดขึ้น repo
+*.zip
+*.csv
